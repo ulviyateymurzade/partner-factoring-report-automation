@@ -1,0 +1,17 @@
+// Model: partners 1→* contracts 1→* schedule (data/ qovluğundakı CSV-lər)
+Sales = SUM(contracts[amount])
+
+Contracts = COUNTROWS(contracts)
+
+Average Ticket = DIVIDE([Sales], [Contracts])
+
+Due Amount =
+CALCULATE(SUM(schedule[amount]), schedule[due_date] <= DATE(2026,11,30))
+
+Collected =
+CALCULATE([Due Amount], NOT ISBLANK(schedule[paid_date]))
+
+Collection Rate = DIVIDE([Collected], [Due Amount])
+
+Repeat Customers =
+COUNTROWS(FILTER(VALUES(contracts[customer_id]), CALCULATE(COUNTROWS(contracts)) > 1))
